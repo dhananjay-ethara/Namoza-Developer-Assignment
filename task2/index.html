@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Orthopaedic Opinion | OrthoNow Healthcare</title>
+    <meta name="description" content="Chronic back or knee pain? Book a priority consultation with our top orthopaedic specialists. NABH Accredited.">
+    
+    <style>
+        /* 
+         * ==========================================
+         * PREMIUM HEALTHCARE CSS VARIABLES & RESET
+         * ==========================================
+         */
+        :root {
+            /* Clinical & Trust Palette */
+            --primary: #0369a1;       /* Deep Trust Blue */
+            --primary-light: #e0f2fe;
+            --secondary: #0f766e;     /* Health Teal */
+            --accent: #ea580c;        /* High-conversion Orange */
+            --accent-hover: #c2410c;
+            --surface: #ffffff;
+            --background: #f4f4f5;
+            --text-dark: #18181b;
+            --text-muted: #52525b;
+            --border: #e4e4e7;
+            --error: #ef4444;
+            --success: #10b981;
+            --gold: #fbbf24;
+            
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            
+            /* Native system fonts for zero render-blocking requests (100 PageSpeed) */
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            background-color: var(--background);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        section { padding: 5rem 5%; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; letter-spacing: -0.5px; }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 
+         * ==========================================
+         * BUTTONS
+         * ==========================================
+         */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--surface);
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+            outline: none;
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.75rem 1.5rem;
+        }
+
+        /* 
+         * ==========================================
+         * HEADER & HERO
+         * ==========================================
+         */
+        .site-header {
+            background-color: var(--surface);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .logo span { color: var(--secondary); }
+
+        .hero {
+            background: linear-gradient(135deg, #075985 0%, #0369a1 100%);
+            color: var(--surface);
+            padding: 4rem 5% 6rem 5%;
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-container { grid-template-columns: 1.2fr 1fr; }
+        }
+
+        .hero-content h1 {
+            font-size: 2.75rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        @media (min-width: 992px) { .hero-content h1 { font-size: 3.5rem; } }
+
+        .hero-content p.subtitle {
+            font-size: 1.25rem;
+            color: var(--primary-light);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(4px);
+        }
+        
+        .hero-badge svg { width: 16px; height: 16px; fill: var(--gold); }
+
+        /* 
+         * ==========================================
+         * FORM COMPONENT (Retained functionality, upgraded UI)
+         * ==========================================
+         */
+        .card {
+            background-color: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .card-header { text-align: center; margin-bottom: 1.5rem; }
+        .card-header h2 { font-size: 1.75rem; color: var(--primary); margin-bottom: 0.25rem; }
+        .card-header p { color: var(--text-muted); font-weight: 500; }
+
+        .input-group { margin-bottom: 1.25rem; position: relative; }
+        .input-group label {
+            display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem;
+        }
+        .input-group input, .input-group select {
+            width: 100%; padding: 0.875rem 1rem; border: 2px solid var(--border);
+            border-radius: var(--radius-md); background-color: #f8fafc; font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        .input-group select { appearance: none; cursor: pointer; }
+        .select-wrapper { position: relative; }
+        .select-wrapper::after {
+            content: "▼"; font-size: 0.8rem; color: var(--text-muted);
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none; border-color: var(--primary); background-color: var(--surface);
+        }
+
+        .error-message { color: var(--error); font-size: 0.8rem; margin-top: 0.35rem; display: none; font-weight: 600; }
+        .input-group.invalid input { border-color: var(--error); background-color: #fef2f2; }
+        .input-group.invalid .error-message { display: block; }
+
+        .btn-submit { width: 100%; margin-top: 1rem; border-radius: var(--radius-md); }
+
+        .micro-trust {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .micro-trust div { display: flex; align-items: center; gap: 0.5rem; }
+        .micro-trust svg { width: 16px; height: 16px; fill: var(--success); flex-shrink: 0; }
+
+        /* Success State */
+        .success-state { display: none; text-align: center; padding: 2rem 0; animation: fadeUp 0.5s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .success-icon {
+            width: 80px; height: 80px; background-color: #d1fae5; color: var(--success);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;
+        }
+        .success-icon svg { width: 40px; height: 40px; fill: currentColor; }
+        
+        .success-state h2 { color: var(--secondary); margin-bottom: 1rem; }
+        .success-state p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .success-state .alert { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1rem; border-radius: var(--radius-md); font-weight: 600; color: #166534; }
+
+        /* 
+         * ==========================================
+         * TRUST STATS SECTION
+         * ==========================================
+         */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: -3rem auto 0 auto;
+            position: relative;
+            z-index: 10;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+        
+        .stat-item { text-align: center; border-right: 1px solid var(--border); }
+        .stat-item:last-child { border: none; }
+        @media (max-width: 767px) { .stat-item:nth-child(2) { border-right: none; } }
+        
+        .stat-value { font-size: 2.5rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 0.5rem; }
+        .stat-label { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* 
+         * ==========================================
+         * WHY CHOOSE US
+         * ==========================================
+         */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+        
+        .feature-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease;
+        }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        
+        .feature-icon {
+            width: 48px; height: 48px; background: var(--primary-light); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--primary);
+        }
+        .feature-icon svg { width: 24px; height: 24px; fill: currentColor; }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+        /* 
+         * ==========================================
+         * REVIEWS SECTION
+         * ==========================================
+         */
+        .reviews-section { background-color: var(--primary-light); }
+        .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+        
+        .review-card {
+            background: var(--surface); padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+        }
+        .review-stars { color: var(--gold); font-size: 1.5rem; margin-bottom: 1rem; letter-spacing: 2px; }
+        .review-text { font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem; color: var(--text-dark); }
+        .review-author { font-weight: 800; color: var(--primary); }
+        .review-meta { font-size: 0.875rem; color: var(--text-muted); }
+
+        /* 
+         * ==========================================
+         * FAQ SECTION
+         * ==========================================
+         */
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-md); margin-bottom: 1rem; overflow: hidden;
+        }
+        .faq-question {
+            width: 100%; padding: 1.5rem; text-align: left; background: none; border: none;
+            font-size: 1.125rem; font-weight: 700; color: var(--text-dark); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-question:focus { outline: 2px solid var(--primary); }
+        .faq-icon {
+            font-size: 1.5rem; color: var(--primary); transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer {
+            padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: all 0.3s ease;
+            color: var(--text-muted);
+        }
+        .faq-item.active .faq-answer { padding: 0 1.5rem 1.5rem 1.5rem; max-height: 500px; }
+
+        /* 
+         * ==========================================
+         * FLOATING ACTIONS
+         * ==========================================
+         */
+        .floating-actions {
+            position: fixed; bottom: 20px; right: 20px;
+            display: flex; flex-direction: column; gap: 10px; z-index: 1000;
+        }
+        .fab {
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--shadow-lg); transition: transform 0.2s ease;
+            text-decoration: none; border: none; cursor: pointer;
+        }
+        .fab:hover, .fab:focus { transform: scale(1.1); outline: none; }
+        .fab-wa { background-color: #25D366; color: white; }
+        .fab-call { background-color: var(--primary); color: white; }
+        .fab svg { width: 30px; height: 30px; fill: currentColor; }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: var(--primary); color: var(--surface); text-align: center;
+        }
+        .cta-banner h2 { color: var(--surface); }
+
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 2rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <script>window.dataLayer = window.dataLayer || [];</script>
+
+    <header class="site-header">
+        <a href="#" class="logo">Ortho<span>Now</span></a>
+        <a href="#booking" class="btn btn-secondary" onclick="window.dataLayer.push({event: 'sticky_cta_click'});">Book Appointment</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badges">
+                    <div class="hero-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        4.9/5 Google Rating
+                    </div>
+                    <div class="hero-badge">NABH Accredited Clinics</div>
+                    <div class="hero-badge">Same-Day Appointment</div>
+                </div>
+                
+                <h1>Is chronic knee or back pain affecting your career?</h1>
+                <p class="subtitle">Long working hours shouldn't mean enduring constant pain. Book a priority consultation with our top specialists for a lasting recovery plan.</p>
+                
+                <a href="#booking" class="btn btn-primary" onclick="window.dataLayer.push({event: 'sticky_cta_click'});">Talk to a Specialist Today</a>
+            </div>
+
+            <!-- BOOKING FORM -->
+            <div class="card" id="booking">
+                <div id="form-ui">
+                    <div class="card-header">
+                        <h2>Book Consultation</h2>
+                        <p>Fast, secure, and confidential.</p>
+                    </div>
+
+                    <form id="consultationForm" novalidate aria-label="Book a consultation">
+                        <div class="input-group">
+                            <label for="clinicPreference">Clinic Preference</label>
+                            <div class="select-wrapper">
+                                <select id="clinicPreference" name="clinic_preference" aria-label="Select Clinic">
+                                    <option value="Bengaluru" selected>Bengaluru</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Chennai">Chennai</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group" id="grp-name">
+                            <label for="userName">Full Name</label>
+                            <input type="text" id="userName" name="name" placeholder="e.g. Rahul Sharma" autocomplete="name" required aria-required="true">
+                            <div class="error-message" role="alert">Please enter your full name.</div>
+                        </div>
+
+                        <div class="input-group" id="grp-phone">
+                            <label for="userPhone">Mobile Number</label>
+                            <input type="tel" id="userPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" required aria-required="true">
+                            <div class="error-message" role="alert">Please enter a valid 10-digit mobile number.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit" aria-label="Submit Consultation Request">
+                            Book Appointment
+                        </button>
+                        
+                        <div class="micro-trust">
+                            <div><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> No Hidden Charges</div>
+                            <div><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Secure Personal Information</div>
+                            <div><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> WhatsApp Confirmation within 2 Minutes</div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SUCCESS STATE -->
+                <div id="success-ui" class="success-state" aria-live="polite">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </div>
+                    <h2>Appointment Received!</h2>
+                    <p>Thank you, <strong id="displayName"></strong>. Your request for <strong id="displayClinic"></strong> is confirmed.</p>
+                    <div class="alert">
+                        WhatsApp confirmation coming shortly.
+                    </div>
+                    <p style="margin-top: 1.5rem; font-size: 0.9rem;">Call us directly if this is an emergency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STATS (Uses IntersectionObserver for GTM) -->
+    <div class="container" id="trust-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">10k+</div>
+                <div class="stat-label">Happy Patients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">5k+</div>
+                <div class="stat-label">Successful Surgeries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">25+</div>
+                <div class="stat-label">Orthopaedic Specialists</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">9</div>
+                <div class="stat-label">Multi-Speciality Clinics</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>15+ Years of Orthopaedic Excellence</h2>
+                <p>We combine top-tier specialists with modern technology to deliver personalized, rapid recovery plans.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                    <h3>Experienced Specialists</h3>
+                    <p>Our doctors hold advanced fellowships and possess decades of specialized surgical and non-surgical experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 9h-2V7h-2v5H6v2h2v5h2v-5h2v-2z"/></svg></div>
+                    <h3>Modern Technology</h3>
+                    <p>We utilize robotic-assisted procedures and state-of-the-art diagnostic imaging for pinpoint accuracy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+                    <h3>Minimal Waiting Time</h3>
+                    <p>Priority appointments ensure you spend less time in the waiting room and more time focusing on recovery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section" id="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>High Patient Satisfaction</h2>
+                <p>Read what our verified patients have to say about their recovery journey.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"I had severe back pain for almost 8 months. After treatment at OrthoNow I recovered much faster than expected. Highly recommended."</p>
+                    <div class="review-author">Rahul Sharma</div>
+                    <div class="review-meta">Spine Treatment • Bengaluru</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The knee replacement surgery was flawless. The doctors were transparent about everything and the post-op care was exceptional."</p>
+                    <div class="review-author">Anjali Desai</div>
+                    <div class="review-meta">Joint Replacement • Hyderabad</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Emergency consultation was handled so professionally. They didn't push for surgery immediately and gave a great physio plan."</p>
+                    <div class="review-author">Karthik Iyer</div>
+                    <div class="review-meta">Sports Injury • Chennai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        How soon can I get an appointment?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>For standard consultations, we usually accommodate patients within 24-48 hours. Emergency support is available immediately at all our clinic locations.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        Do I need previous reports?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>While not strictly mandatory, bringing any recent X-rays, MRIs, or medical records helps our specialists provide a more accurate diagnosis during your first visit.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        Which insurance is accepted?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We are empanelled with all major health insurance providers and offer cashless facilities for covered surgical procedures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Ready to live pain-free?</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem; opacity: 0.9;">Book your priority appointment now and take the first step toward recovery.</p>
+            <a href="#booking" class="btn btn-primary" onclick="window.dataLayer.push({event: 'sticky_cta_click'});">Book Appointment</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 OrthoNow Healthcare. All Rights Reserved. NABH Accredited.</p>
+    </footer>
+
+    <!-- FLOATING ACTIONS -->
+    <div class="floating-actions">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919876543210" target="_blank" class="fab fab-wa" aria-label="Chat on WhatsApp" id="fabWa">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.46 14.1c-.26.76-1.52 1.45-2.11 1.52-.52.07-1.18.2-3.42-.72-2.64-1.12-4.34-3.82-4.48-4.01-.13-.2-1.05-1.45-1.05-2.76 0-1.32.72-1.98.99-2.24.26-.26.66-.33.86-.33.2 0 .4 0 .59.07.2.07.46-.07.72-.66.26-.66.92-2.24 1.05-2.43.13-.2.33-.26.52-.13.2.13.4.33.59.52.2.2.33.4.2.72-.13.33-.59.72-.86 1.05-.2.26-.46.52-.2.99.26.46 1.18 1.98 2.57 3.22 1.78 1.58 3.22 2.11 3.68 2.37.46.26.72.2.99-.13.26-.33 1.12-1.32 1.45-1.78.33-.46.66-.4 1.05-.26.4.13 2.5 1.18 2.9 1.38.4.2.66.33.72.52.13.26.13 1.32-.13 2.04z"/></svg>
+        </a>
+        <!-- Call Now -->
+        <a href="tel:+919876543210" class="fab fab-call" aria-label="Call Us Now" id="fabCall">
+            <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+        </a>
+    </div>
+
+    <!-- Application Logic & GTM Triggers -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Form Validation & Submission ---
+            const form = document.getElementById('consultationForm');
+            const nameInput = document.getElementById('userName');
+            const phoneInput = document.getElementById('userPhone');
+            const clinicInput = document.getElementById('clinicPreference');
+            const grpName = document.getElementById('grp-name');
+            const grpPhone = document.getElementById('grp-phone');
+            const formUI = document.getElementById('form-ui');
+            const successUI = document.getElementById('success-ui');
+
+            const clearError = (grp) => grp.classList.remove('invalid');
+            nameInput.addEventListener('input', () => clearError(grpName));
+            phoneInput.addEventListener('input', () => clearError(grpPhone));
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); 
+                let isValid = true;
+                
+                if (nameInput.value.trim() === '') { grpName.classList.add('invalid'); isValid = false; }
+                if (!/^[0-9]{10}$/.test(phoneInput.value.trim())) { grpPhone.classList.add('invalid'); isValid = false; }
+
+                if (isValid) {
+                    const selectedClinic = clinicInput.value;
+                    
+                    window.dataLayer.push({
+                        event: "consultation_form_submitted",
+                        form_name: "consultation",
+                        source: "landing_page",
+                        clinic_preference: selectedClinic,
+                        lead_type: "working_professional"
+                    });
+
+                    console.log("GTM Event Fired");
+                    console.table(window.dataLayer);
+
+                    document.getElementById('displayName').textContent = nameInput.value.trim().split(' ')[0];
+                    document.getElementById('displayClinic').textContent = selectedClinic;
+
+                    formUI.style.display = 'none';
+                    successUI.style.display = 'block';
+                }
+            });
+
+            // --- FAQ Accordion & GTM tracking ---
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.parentElement;
+                    const isExpanded = item.classList.contains('active');
+                    
+                    // Close all
+                    document.querySelectorAll('.faq-item').forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+                    
+                    // Toggle current
+                    if (!isExpanded) {
+                        item.classList.add('active');
+                        btn.setAttribute('aria-expanded', 'true');
+                        
+                        window.dataLayer.push({
+                            event: 'faq_expand',
+                            faq_question: btn.innerText.replace('+', '').trim()
+                        });
+                    }
+                });
+            });
+
+            // --- Floating Action Buttons GTM ---
+            document.getElementById('fabWa').addEventListener('click', () => {
+                window.dataLayer.push({ event: "click_whatsapp", source: "floating_button" });
+            });
+            
+            document.getElementById('fabCall').addEventListener('click', () => {
+                window.dataLayer.push({ event: "click_call", source: "floating_button" });
+            });
+
+            // --- Intersection Observer for Trust & Review Views ---
+            const observerOptions = { threshold: 0.5, triggerOnce: true };
+            
+            const gtmObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.id === 'trust-section') {
+                            window.dataLayer.push({ event: 'trust_section_view' });
+                        } else if (entry.target.id === 'reviews-section') {
+                            window.dataLayer.push({ event: 'review_section_view' });
+                        }
+                        obs.unobserve(entry.target); // Only fire once per session
+                    }
+                });
+            }, observerOptions);
+
+            const trustSec = document.getElementById('trust-section');
+            const reviewSec = document.getElementById('reviews-section');
+            if(trustSec) gtmObserver.observe(trustSec);
+            if(reviewSec) gtmObserver.observe(reviewSec);
+        });
+    </script>
+</body>
+</html>
